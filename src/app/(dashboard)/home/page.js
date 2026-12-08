@@ -265,6 +265,7 @@ function Letters() {
                 <p className="text-sm text-gray-600 leading-7 flex-1 line-clamp-4">{letter.body}</p>
                 <div className="flex items-center justify-between mt-4 border-t border-black/10 pt-4">
                   <p className="text-xs text-gray-400 font-bold">— {letter.sender_name}</p>
+                  <p className="text-xs text-gray-400 font-bold">{new Date(letter.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</p>
                 </div>
               </div>
             ))}
