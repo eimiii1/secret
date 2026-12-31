@@ -1,0 +1,82 @@
+@property --count {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.monthsary { animation: monthsary-fade 0.5s ease-out both; }
+.monthsary-bg { background: radial-gradient(circle at 50% 55%, #ffffff 0%, #fff0f5 45%, #ffdce7 100%); }
+.monthsary-rise { animation: monthsary-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.monthsary-button {
+  border: 2px solid black;
+  background: white;
+  color: black;
+  padding: 0.75rem 1.1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 black;
+  transition: background-color 0.15s, color 0.15s;
+}
+.monthsary-button:hover { background: black; color: white; }
+.monthsary-button:disabled { opacity: 0.6; pointer-events: none; }
+.monthsary button:focus-visible { outline: 3px solid #c2185f; outline-offset: 3px; }
+
+.monthsary-leaving { pointer-events: none; }
+.monthsary-leaving .monthsary-bg,
+.monthsary-leaving .monthsary-screen,
+.monthsary-leaving .deck { opacity: 0; transition: opacity 0.9s ease-in-out; }
+.monthsary-leaving canvas { opacity: 0; transition: opacity 0.9s ease-in 0.6s; }
+
+/* Slides */
+.deck { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+.deck-closing { animation: deck-close 0.8s cubic-bezier(0.7, 0, 0.3, 1) both; }
+.slide { animation: slide-open 0.75s cubic-bezier(0.7, 0, 0.2, 1) both; }
+.slide-back { animation-name: slide-open-back; }
+.slide-title {
+  font-family: serif;
+  font-weight: 900;
+  line-height: 0.95;
+  font-size: clamp(2.4rem, min(12vw, 8vh), 5rem);
+}
+.deck-progress { transform-origin: left; animation: deck-progress linear both; }
+.deck-paused .deck-progress { animation-play-state: paused; }
+
+.count::after {
+  --count: var(--count-to);
+  counter-reset: count var(--count);
+  content: counter(count);
+  animation: count-up 1.6s cubic-bezier(0.1, 0.7, 0.2, 1) both;
+  animation-delay: inherit;
+}
+.from-left { animation: from-left 0.8s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+.from-right { animation: from-right 0.8s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+.photo-drop { animation: photo-drop 0.6s cubic-bezier(0.2, 1.1, 0.4, 1) both; }
+.bar-grow { transform-origin: bottom; animation: bar-grow 1s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+.word-in { display: inline-block; animation: word-in 0.45s ease-out both; }
+.spin-slow { animation: spin-slow 9s linear infinite; }
+.spin-flower { animation: spin-slow 60s linear infinite; }
+.envelope { animation: envelope-in 0.8s cubic-bezier(0.2, 1.1, 0.4, 1) 0.4s both; }
+.envelope-nudge { animation: envelope-nudge 2.4s ease-in-out 1.6s infinite; }
+
+@keyframes monthsary-fade { from { opacity: 0; } }
+@keyframes monthsary-rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes slide-open { from { clip-path: circle(0% at 85% 90%); } to { clip-path: circle(150% at 85% 90%); } }
+@keyframes slide-open-back { from { clip-path: circle(0% at 15% 90%); } to { clip-path: circle(150% at 15% 90%); } }
+@keyframes deck-close { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
+@keyframes deck-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes count-up { from { --count: 0; } }
+@keyframes from-left { from { transform: translateX(-110vw); } }
+@keyframes from-right { from { transform: translateX(110vw); } }
+@keyframes photo-drop { from { opacity: 0; transform: translateY(-14vh) scale(1.35) rotate(14deg); } }
+@keyframes bar-grow { from { transform: scaleY(0); } }
+@keyframes word-in { from { opacity: 0; transform: translateY(0.5em); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes envelope-in { from { opacity: 0; transform: translateY(40vh) rotate(-12deg); } }
+@keyframes envelope-nudge { 0%, 80%, 100% { transform: rotate(0); } 85%, 95% { transform: rotate(-2deg); } 90% { transform: rotate(2deg); } }
+
+/* No movement: slides only change when tapped. */
+@media (prefers-reduced-motion: reduce) {
+  .monthsary, .monthsary *, .monthsary *::after { animation: none !important; }
+}
