@@ -1,4 +1,8 @@
 import { Geist, Geist_Mono, Special_Elite } from "next/font/google";
+import Monthsary from "@/components/monthsary";
+import ThemeDecor from "@/components/theme-decor";
+import ThemePicker from "@/components/theme-picker";
+import { themeScript } from "@/lib/themes";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -25,9 +29,16 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className={`min-h-full flex flex-col ${specialElite.className}`}>{children}</body>
+      <body className={`min-h-full flex flex-col ${specialElite.className}`}>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {children}
+        <ThemeDecor />
+        <ThemePicker />
+        <Monthsary />
+      </body>
     </html>
   );
 }
