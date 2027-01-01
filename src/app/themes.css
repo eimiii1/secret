@@ -1,0 +1,215 @@
+/* Theme colors. Names and swatches are in src/lib/themes.js. */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-mid: var(--ink-mid);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-ink-ghost: var(--ink-ghost);
+  --color-on-ink: var(--on-ink);
+  --color-paper: var(--paper);
+  --color-pop: var(--pop);
+  --color-on-pop: var(--on-pop);
+  --color-pop-2: var(--pop-2);
+  --color-pop-3: var(--pop-3);
+}
+
+:root {
+  /* Text and outlines, strongest to lightest */
+  --ink: #000;
+  --ink-soft: oklch(0.446 0.03 256.802);
+  --ink-mid: oklch(0.551 0.027 264.364);
+  --ink-faint: oklch(0.707 0.022 261.325);
+  --ink-ghost: oklch(0.872 0.01 258.338);
+  --on-ink: #fff;
+  --paper: #fff;
+  --paper-active: #ffe4e6;
+  --drop: #000;
+  --line: rgba(0, 0, 0, 0.06);
+  /* Accents */
+  --pop: oklch(0.712 0.194 13.428);
+  --on-pop: #fff;
+  --pop-2: oklch(0.852 0.199 91.936);
+  --pop-3: oklch(0.792 0.209 151.711);
+  /* Page sections */
+  --bg-hero: #fff0f5;
+  --bg-gallery: #fdf4ff;
+  --bg-notes: #fff8e1;
+  --bg-letters: #e8f5e9;
+  /* Cards and pins */
+  --card-pink: #fff0f5;
+  --card-blue: #f0f7ff;
+  --card-green: #f5fff0;
+  --card-yellow: #fff8e1;
+  --card-purple: #fdf4ff;
+  --card-rose: #fff0f3;
+  --card-mint: #e8f5e9;
+  --pin-1: #fb7185;
+  --pin-2: #60a5fa;
+  --pin-3: #4ade80;
+  --pin-4: #fbbf24;
+  --pin-5: #c084fc;
+  --pin-6: #f472b6;
+}
+
+[data-theme="lily"] {
+  --ink: #4a1228;
+  --ink-soft: #6f3a4f;
+  --ink-mid: #7d4a5e;
+  --ink-faint: #8f5f72;
+  --ink-ghost: #96687a;
+  --on-ink: #fff5f7;
+  --paper: #fffdfb;
+  --paper-active: #ffd9e4;
+  --drop: #d6336c;
+  --line: rgba(74, 18, 40, 0.07);
+  --pop: #d6336c;
+  --on-pop: #fff;
+  --pop-2: #e8863a;
+  --pop-3: #5c9a4f;
+  --bg-hero: #ffe9ef;
+  --bg-gallery: #fff7f3;
+  --bg-notes: #eef6e8;
+  --bg-letters: #fde3ea;
+  --card-pink: #ffeef3;
+  --card-blue: #fff9f0;
+  --card-green: #f3f9ec;
+  --card-yellow: #fff4e6;
+  --card-purple: #fdeaf4;
+  --card-rose: #ffe6ec;
+  --card-mint: #e9f4e2;
+  --pin-1: #d6336c;
+  --pin-2: #e8863a;
+  --pin-3: #5c9a4f;
+  --pin-4: #f4a6bf;
+  --pin-5: #b5477c;
+  --pin-6: #8dbb7a;
+}
+
+[data-theme="kuromi"] {
+  --ink: #f3e8ff;
+  --ink-soft: #d9c9ec;
+  --ink-mid: #c9b6e0;
+  --ink-faint: #b8a3d3;
+  --ink-ghost: #b09bcb;
+  --on-ink: #1c1426;
+  --paper: #33254a;
+  --paper-active: #5a2a55;
+  --drop: #ff5fa8;
+  --line: rgba(243, 232, 255, 0.07);
+  --pop: #ff5fa8;
+  --on-pop: #1c1426;
+  --pop-2: #b58cff;
+  --pop-3: #ff9fcb;
+  --bg-hero: #1c1426;
+  --bg-gallery: #241a33;
+  --bg-notes: #2a1c3c;
+  --bg-letters: #1f162b;
+  --card-pink: #46274c;
+  --card-blue: #322a58;
+  --card-green: #3a2a52;
+  --card-yellow: #4a2a44;
+  --card-purple: #3d2860;
+  --card-rose: #502747;
+  --card-mint: #352c4d;
+  --pin-1: #ff5fa8;
+  --pin-2: #b58cff;
+  --pin-3: #ff9fcb;
+  --pin-4: #8a5cf0;
+  --pin-5: #f3e8ff;
+  --pin-6: #e0408a;
+}
+
+[data-theme="midnight"] {
+  --ink: #f4ecd8;
+  --ink-soft: #d5d3e0;
+  --ink-mid: #c2c3d8;
+  --ink-faint: #a9adcb;
+  --ink-ghost: #a0a5c6;
+  --on-ink: #0f1630;
+  --paper: #222c57;
+  --paper-active: #39407a;
+  --drop: #8f86d6;
+  --line: rgba(244, 236, 216, 0.07);
+  --pop: #f2c96d;
+  --on-pop: #0f1630;
+  --pop-2: #b9b0f5;
+  --pop-3: #8fc7f0;
+  --bg-hero: #0f1630;
+  --bg-gallery: #141d3d;
+  --bg-notes: #192147;
+  --bg-letters: #111936;
+  --card-pink: #2c2b5c;
+  --card-blue: #1f3160;
+  --card-green: #24325a;
+  --card-yellow: #333259;
+  --card-purple: #322c66;
+  --card-rose: #2a2f63;
+  --card-mint: #1f3658;
+  --pin-1: #f2c96d;
+  --pin-2: #b9b0f5;
+  --pin-3: #8fc7f0;
+  --pin-4: #f7e3ae;
+  --pin-5: #8f86d6;
+  --pin-6: #f0a8c0;
+}
+
+[data-theme="matcha"] {
+  --ink: #3d2b1f;
+  --ink-soft: #5d4837;
+  --ink-mid: #6a5442;
+  --ink-faint: #715c49;
+  --ink-ghost: #77624f;
+  --on-ink: #fbf6ea;
+  --paper: #fffcf4;
+  --paper-active: #dfe9c9;
+  --drop: #3d2b1f;
+  --line: rgba(61, 43, 31, 0.07);
+  --pop: #557433;
+  --on-pop: #fff;
+  --pop-2: #b9854a;
+  --pop-3: #7a9c50;
+  --bg-hero: #f3ecdc;
+  --bg-gallery: #e6edd6;
+  --bg-notes: #faf4e6;
+  --bg-letters: #dbe6c6;
+  --card-pink: #f8efdf;
+  --card-blue: #eef3e0;
+  --card-green: #e5eed3;
+  --card-yellow: #fbf1d9;
+  --card-purple: #f2e6d5;
+  --card-rose: #f6e7da;
+  --card-mint: #ebf1de;
+  --pin-1: #7a9c50;
+  --pin-2: #b9854a;
+  --pin-3: #557433;
+  --pin-4: #d9b382;
+  --pin-5: #7b5638;
+  --pin-6: #a8c080;
+}
+
+[data-theme]:not([data-theme="classic"]) {
+  --background: var(--bg-hero);
+  --foreground: var(--ink);
+  scrollbar-color: var(--pop) var(--bg-hero);
+}
+
+/* Decorations drifting over the page */
+.decor { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
+.decor svg { position: absolute; opacity: 0; }
+.decor-fall svg { top: -40px; animation: decor-fall linear infinite; }
+.decor-twinkle svg { animation: decor-twinkle ease-in-out infinite; }
+
+@keyframes decor-fall {
+  0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+  8% { opacity: 0.6; }
+  50% { transform: translate(50px, 55vh) rotate(200deg); }
+  90% { opacity: 0.6; }
+  100% { transform: translate(-20px, 108vh) rotate(380deg); opacity: 0; }
+}
+@keyframes decor-twinkle {
+  0%, 100% { transform: scale(0.4); opacity: 0; }
+  50% { transform: scale(1); opacity: 0.75; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .decor { display: none; }
+}

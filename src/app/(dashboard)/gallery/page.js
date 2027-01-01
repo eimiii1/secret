@@ -43,26 +43,26 @@ export default function GalleryPage() {
   };
 
   return (
-    <div className="min-h-screen px-4 md:px-6 py-8 md:py-12" style={{ background: "#fdf4ff" }}>
+    <div className="min-h-screen px-4 md:px-6 py-8 md:py-12" style={{ background: "var(--bg-gallery)" }}>
       <div className="max-w-4xl mx-auto">
         <div className="flex items-end justify-between mb-8 md:mb-12">
           <div className="flex items-end gap-3">
-            <h1 className="text-4xl md:text-6xl font-black text-black leading-none" style={{ fontFamily: "serif" }}>
+            <h1 className="text-4xl md:text-6xl font-black text-ink leading-none" style={{ fontFamily: "serif" }}>
               GALLERY
             </h1>
-            <span className="text-rose-400 text-2xl md:text-4xl mb-1">✦</span>
+            <span className="text-pop text-2xl md:text-4xl mb-1">✦</span>
           </div>
-          <a href="/home" className="text-xs font-bold uppercase tracking-widest text-black border-2 border-black px-3 py-2 hover:bg-black hover:text-white transition-colors">
+          <a href="/home" className="text-xs font-bold uppercase tracking-widest text-ink border-2 border-ink px-3 py-2 hover:bg-ink hover:text-on-ink transition-colors">
             ← back
           </a>
         </div>
 
         <div
-          className="w-full border-2 border-dashed border-black mb-8 md:mb-10 flex flex-col items-center justify-center gap-3 cursor-pointer transition-colors"
+          className="w-full border-2 border-dashed border-ink mb-8 md:mb-10 flex flex-col items-center justify-center gap-3 cursor-pointer transition-colors"
           style={{
             minHeight: 120,
-            background: dragging ? "#ffe4e6" : "white",
-            boxShadow: "4px 4px 0px black",
+            background: dragging ? "var(--paper-active)" : "var(--paper)",
+            boxShadow: "4px 4px 0px var(--drop)",
           }}
           onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
           onDragLeave={() => setDragging(false)}
@@ -70,7 +70,7 @@ export default function GalleryPage() {
           onClick={() => inputRef.current.click()}
         >
           <span className="text-2xl md:text-3xl">📷</span>
-          <p className="text-xs font-bold uppercase tracking-widest text-black text-center px-4">
+          <p className="text-xs font-bold uppercase tracking-widest text-ink text-center px-4">
             {uploading ? "uploading..." : dragging ? "drop it!" : "drag & drop or click to upload"}
           </p>
           <input
@@ -84,7 +84,7 @@ export default function GalleryPage() {
         </div>
 
         {photos.length === 0 ? (
-          <p className="text-center text-xs font-bold uppercase tracking-widest text-gray-300 mt-20">
+          <p className="text-center text-xs font-bold uppercase tracking-widest text-ink-ghost mt-20">
             no photos yet
           </p>
         ) : (
@@ -94,10 +94,10 @@ export default function GalleryPage() {
                 key={photo.id}
                 className="relative group flex flex-col"
                 style={{
-                  background: "white",
-                  border: "2px solid black",
+                  background: "var(--paper)",
+                  border: "2px solid var(--ink)",
                   padding: "6px 6px 28px 6px",
-                  boxShadow: "4px 4px 0px black",
+                  boxShadow: "4px 4px 0px var(--drop)",
                   transform: i % 2 === 0 ? "rotate(-1.5deg)" : "rotate(1.5deg)",
                 }}
               >
@@ -106,11 +106,11 @@ export default function GalleryPage() {
                 </div>
                 <button
                   onClick={() => handleDelete(photo.id)}
-                  className="absolute top-2 right-2 bg-black text-white text-xs font-black px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                  className="absolute top-2 right-2 bg-ink text-on-ink text-xs font-black px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity"
                 >
                   ✕
                 </button>
-                <span className="absolute bottom-1 left-0 right-0 text-center text-xs text-gray-400 font-bold">
+                <span className="absolute bottom-1 left-0 right-0 text-center text-xs text-ink-faint font-bold">
                   {new Date(photo.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
                 </span>
               </div>
